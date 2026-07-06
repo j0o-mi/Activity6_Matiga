@@ -13,35 +13,34 @@ public class Activity6_Matiga {
         4. Display the highest score among all students.
          */
 
-        int studentCount = 5;
-        double[] grades = new double[studentCount];
+        // declaration of variables and array
+        int studentCount = 5;                           // counts of students in the array (limit the student to 5)
+        double[] grades = new double[studentCount];     // the array the holds the students grade
         double totalGrade = 0;
         double highestGrade = 0;
         double averageGrade = 0;
 
+        // for loop - used to ask the user what is the grade of the student.
         for (int i = 0; i < studentCount; i++) {
-            System.out.print("Enter Student Grade: ");
+            System.out.print("Enter score for Student " + (i + 1) + ": ");
             grades[i] = sc.nextDouble();
 
-            totalGrade += grades[i];                                // Add to total
+            totalGrade += grades[i];                                // adding every grade to the array to get the total grade.
 
-            averageGrade = totalGrade / studentCount;
+            averageGrade = totalGrade / studentCount;               // total grade divides to student count to get the average.
 
-            if (grades[i] > highestGrade) {                         // Check for highest
+            if (grades[i] > highestGrade) {                         // check for highest grade in the list.
                 highestGrade = grades[i];
             }
         }
 
+            // display the entered grade per student using for loop.
             System.out.println("\n--- Grade Report ---");
-            System.out.print("Scores entered: ");
             for (int i = 0; i < studentCount; i++) {
-                System.out.print(grades[i]);
-                if (i < studentCount - 1) {
-                    System.out.print(", ");
-                }
+                System.out.println("Student " + (i + 1) + ": " + grades[i]);
             }
 
-
+            // display the calculations.
             System.out.printf("\nTotal Score: %.2f" , totalGrade);
             System.out.printf("\nAverage Score: %.2f" , averageGrade);
             System.out.printf("\nHighest Score: %.2f" , highestGrade);
